@@ -9,6 +9,8 @@
     "not_found_handling": "404-page"
   },
   "compatibility_date": "2024-12-04",
+  // Served at this custom domain. Cloudflare creates and manages its DNS record.
+  "routes": [{ "pattern": "dailynotesdemo.tylermercer.net", "custom_domain": true }],
   // Pull requests get their own preview URLs: see the deploy workflow.
   "preview_urls": true,
   // `wrangler preview` (pr-deploy.yml) refuses to run without this block. It holds what a
