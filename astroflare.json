@@ -3,6 +3,7 @@
   "recipes": {
     "0000-pages-to-workers": "applied",
     "0007-type-checking": "applied",
+    "0008-environment-helpers": "applied",
     "0021-pwa-icons-manifest": "applied-differently"
   }
 }
