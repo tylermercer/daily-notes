@@ -10,5 +10,8 @@
   },
   "compatibility_date": "2024-12-04",
   // Pull requests get their own preview URLs: see the deploy workflow.
-  "preview_urls": true
+  "preview_urls": true,
+  // `wrangler preview` (pr-deploy.yml) refuses to run without this block. It holds what a
+  // Preview would override, such as bindings or vars; this site has none to override.
+  "previews": {}
 }
