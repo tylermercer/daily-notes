@@ -34,10 +34,6 @@ Configure the following secrets in your repository (Settings > Secrets and Varia
 - `CLOUDFLARE_API_TOKEN` - A Cloudflare API token with **Account > Workers Scripts: Edit** permission
 - `GH_PAT` - A GitHub Personal Access Token with read-only access to your repo's contents (for private repos).
 
-And this variable (Settings > Secrets and Variables > Actions > Variables), which the PR preview comment uses:
-
-- `CLOUDFLARE_WORKERS_SUBDOMAIN` - Your account's workers.dev subdomain: the `<subdomain>` in the `https://<worker>.<subdomain>.workers.dev` URL that `wrangler deploy` prints.
-
 Push your repository to Github! You should see a pipeline run appear in the Actions tab of your repository. Once this completes successfully, your project is ready for development.
 
 ## Features
