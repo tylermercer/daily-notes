@@ -31,7 +31,8 @@ npx wrangler deploy
 Configure the following secrets in your repository (Settings > Secrets and Variables > Actions > New Repository Secret):
 
 - `CLOUDFLARE_ACCOUNT_ID` - Your Cloudflare account ID. You can get this from the Cloudflare URL after logging in (which will be of the form `dash.cloudflare.com/[account-id]`)
-- `CLOUDFLARE_API_TOKEN` - A Cloudflare API token with **Account > Workers Scripts: Edit** permission
+- `CLOUDFLARE_PROD_API_TOKEN` - A Cloudflare API token with **Workers Scripts: Edit** permission, scoped to the production Worker (`daily-notes-for-eve`). The production workflow deploys with it.
+- `CLOUDFLARE_API_TOKEN` - A Cloudflare API token with **Workers Scripts: Edit** permission, scoped to the demo Worker (`daily-notes-demo`). The demo and pull request workflows deploy with it.
 - `GH_PAT` - A GitHub Personal Access Token with read-only access to your repo's contents (for private repos).
 
 Push your repository to Github! You should see a pipeline run appear in the Actions tab of your repository. Once this completes successfully, your project is ready for development.
