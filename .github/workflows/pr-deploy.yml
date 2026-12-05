@@ -4,7 +4,7 @@ name: PR Deployment
 # Workers Previews of the demo site's Worker (wrangler-demo.jsonc), so the real notes stay private.
 #
 # Expects these secrets to be configured in your GitHub repo:
-# - CLOUDFLARE_API_TOKEN
+# - CLOUDFLARE_API_TOKEN (scoped to the daily-notes-demo Worker)
 # - CLOUDFLARE_ACCOUNT_ID
 # - UNSPLASH_ACCESS_KEY
 
