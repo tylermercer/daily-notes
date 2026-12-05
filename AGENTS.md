@@ -18,6 +18,8 @@ Secrets the Worker reads are listed, with placeholder values, in `example.dev.va
 
 `.github/workflows/prod.yml` deploys each push to `main` to production, after `pnpm check` and `pnpm test` pass. It also runs daily at 15:00 UTC, so each note is published once its date arrives, and it encrypts the built site with staticrypt (`pnpm encrypt`) before deploying `encrypted/dist`.
 
+`.github/workflows/pr-deploy.yml` runs the same checks on each pull request, builds it with `IS_PR_DEPLOY=true`, deploys it as a Workers Preview named after the branch (`wrangler preview --name`), and comments the preview URL on the PR. Use `wrangler preview`, not `wrangler versions upload --preview-alias`, which a Worker-scoped API token can't run. PR previews are built from the demo content (`src/content-demo`), unencrypted, as Previews of the demo site's Worker (`wrangler-demo.jsonc`), so the real notes stay private. `.github/workflows/demo.yml` deploys that demo site from `main`.
+
 ## Astroflare
 
 This site was made from the [Astroflare](https://github.com/tylermercer/astro-cloudflare-starter) template. `astroflare.json` records which of the template's upgrade recipes the site has.
