@@ -4,16 +4,18 @@
   "version": "0.0.1",
   "scripts": {
     "postinstall": "patch-package",
-    "dev": "astro dev",
+    "types": "wrangler types --env-file example.dev.vars --include-runtime=false",
+    "dev": "pnpm types && astro dev",
     "build": "astro build",
+    "check": "pnpm types && astro check",
     "preview": "astro preview",
     "astro": "astro",
     "encrypt": "staticrypt ./dist/ -r --template-color-primary \"#0c5959\"  --template-color-secondary \"#0c5959\" --template-title \"Daily Notes\""
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.0",
-    "@fontsource-variable/dm-sans": "^5.1.1",
-    "@fontsource-variable/newsreader": "^5.1.0",
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
     "astro": "^5.10.0",
     "astro-svg-loaders": "^5.0.0",
     "color-contrast-finder": "^1.0.2",
@@ -21,12 +23,15 @@
     "unsplash-js": "^7.0.19"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/bun": "^1.4.5",
     "gray-matter": "^4.0.3",
     "patch-package": "^8.0.0",
     "sass-embedded": "^1.82.0",
     "sharp": "^0.34.5",
     "staticrypt": "^3.5.0",
     "tsx": "^4.20.6",
+    "typescript": "^6.0.3",
     "wrangler": "^4.171.0"
   }
 }
