@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The demo site: built from src/content-demo, unencrypted. The demo workflow
+  // swaps this file in for wrangler.jsonc before building and deploying.
+  "name": "daily-notes-demo",
+  "assets": {
+    "directory": "./dist",
+    // Requests for missing pages get the built 404 page (src/pages/404.astro).
+    "not_found_handling": "404-page"
+  },
+  "compatibility_date": "2024-12-04",
+  // Pull requests get their own preview URLs: see the deploy workflow.
+  "preview_urls": true
+}
