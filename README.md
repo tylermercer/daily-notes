@@ -15,24 +15,28 @@ Install dependencies:
 npm install
 ```
 
-Update the project's `name` in `wrangler.toml`. Commit this change, but don't push yet:
+Update the project's `name` in `wrangler.jsonc`. Commit this change, but don't push yet:
 
-```toml
-name = "astroflare" # change this to what you want your Cloudflare project's name to be
+```jsonc
+"name": "astroflare", // change this to what you want your Cloudflare Worker's name to be
 ```
 
-Build the site and deploy to Cloudflare. Wrangler will prompt you to create the Pages project as part of this step:
+Build the site and deploy it to Cloudflare Workers, which creates the Worker:
 
 ```bash
 npm run build
-npx wrangler pages deploy
+npx wrangler deploy
 ```
 
 Configure the following secrets in your repository (Settings > Secrets and Variables > Actions > New Repository Secret):
 
 - `CLOUDFLARE_ACCOUNT_ID` - Your Cloudflare account ID. You can get this from the Cloudflare URL after logging in (which will be of the form `dash.cloudflare.com/[account-id]`)
-- `CLOUDFLARE_API_TOKEN` - A Cloudflare API token with the ability to modify your Pages project
+- `CLOUDFLARE_API_TOKEN` - A Cloudflare API token with **Account > Workers Scripts: Edit** permission
 - `GH_PAT` - A GitHub Personal Access Token with read-only access to your repo's contents (for private repos).
+
+And this variable (Settings > Secrets and Variables > Actions > Variables), which the PR preview comment uses:
+
+- `CLOUDFLARE_WORKERS_SUBDOMAIN` - Your account's workers.dev subdomain: the `<subdomain>` in the `https://<worker>.<subdomain>.workers.dev` URL that `wrangler deploy` prints.
 
 Push your repository to Github! You should see a pipeline run appear in the Actions tab of your repository. Once this completes successfully, your project is ready for development.
 
