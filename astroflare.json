@@ -2,10 +2,18 @@
   "template": "https://github.com/tylermercer/astro-cloudflare-starter",
   "recipes": {
     "0000-pages-to-workers": "applied",
+    "0006-astro-sessions-off": {
+      "status": "applied-differently",
+      "revision": 1
+    },
     "0007-type-checking": "applied",
     "0008-environment-helpers": "applied",
     "0010-production-workflow": "applied",
     "0011-pr-deploy-workflow": "applied-differently",
+    "0015-upgrade-to-astro-7-4": {
+      "status": "applied-differently",
+      "revision": 1
+    },
     "0021-pwa-icons-manifest": "applied-differently"
   }
 }

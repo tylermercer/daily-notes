@@ -4,7 +4,7 @@ An opinionated starter for Astro on Cloudflare, based on the setup I use for [In
 
 - Deploys to Cloudflare's global edge network
 - Uses GitHub actions for its deploy pipeline, powering daily builds and PR previews.
-- Uses the [@astrojs/cloudflare](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) adapter and Astro's new intelligent `static` build mode. This allows you to opt-in to SSR on a per-route basis by adding `export const prerender = false` to a route.
+- Builds a fully static site, with no Cloudflare adapter. (See "Known Gotchas" in `AGENTS.md` before adding one.)
 - Provides other niceties to speed up development, outlined [below](#features).
 
 ## Getting started

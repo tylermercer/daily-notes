@@ -20,6 +20,10 @@ Secrets the Worker reads are listed, with placeholder values, in `example.dev.va
 
 `.github/workflows/pr-deploy.yml` runs the same checks on each pull request, builds it with `IS_PR_DEPLOY=true`, deploys it as a Workers Preview named after the branch (`wrangler preview --name`), and comments the preview URL on the PR. Use `wrangler preview`, not `wrangler versions upload --preview-alias`, which a Worker-scoped API token can't run. PR previews are built from the demo content (`src/content-demo`), unencrypted, as Previews of the demo site's Worker (`wrangler-demo.jsonc`), so the real notes stay private. `.github/workflows/demo.yml` deploys that demo site from `main`.
 
+## Known Gotchas
+
+- **There's no Cloudflare adapter**, because every page is static. Recent versions of `@astrojs/cloudflare` (14.4, for one) write `.wrangler/deploy/config.json`, which makes a plain `wrangler deploy` upload the adapter's own build output, the unencrypted notes, instead of the `encrypted/dist` that `wrangler.jsonc` names. Before adding the adapter (for a server-rendered route, say), change how production encrypts and deploys, and check with `wrangler deploy --dry-run` which folder it reads.
+
 ## Astroflare
 
 This site was made from the [Astroflare](https://github.com/tylermercer/astro-cloudflare-starter) template. `astroflare.json` records which of the template's upgrade recipes the site has.

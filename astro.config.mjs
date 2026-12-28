@@ -1,8 +1,6 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 
-import cloudflare from '@astrojs/cloudflare';
-
 // https://astro.build/config
 export default defineConfig({
   env: {
@@ -15,7 +13,11 @@ export default defineConfig({
       CLAUDE_ENV: envField.boolean({ context: "client", access: "public", default: false }),
     },
   },
-  adapter: cloudflare(),
+  // Keep Astro 5's whitespace handling. Astro 7 defaults to JSX's rules, which can drop the spaces
+  // between text and expressions.
+  compressHTML: true,
+  // No Cloudflare adapter: every page is static, and the adapter's build writes a config that
+  // points `wrangler deploy` at the unencrypted build instead of wrangler.jsonc's `encrypted/dist`.
   vite: {
     ssr: {
       external: [
